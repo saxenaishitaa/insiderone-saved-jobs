@@ -1,55 +1,122 @@
-# Job board
+# InsiderOne – Saved Jobs Feature
 
-A small job board for an insiderOne work sample. The jobs and companies are fictional.
+A job board application built using **Node.js, HTML, CSS and JavaScript**, featuring job search and saved-job management.
 
-## Requirements
+## 🚀 Project Overview
 
-- Node.js 20 or newer
-- No third-party packages are required
+This project implements a Saved Jobs feature that allows users to browse job listings, search for relevant opportunities, save jobs for later and manage their saved jobs.
 
-## Run it
+## ✨ Features
 
-```sh
+- Browse available job listings.
+- Search jobs by title, company and location.
+- Case-insensitive search functionality.
+- Save jobs for future reference.
+- View all saved jobs.
+- Remove jobs from the saved list.
+- Prevent duplicate saved jobs.
+- Validate job IDs before saving.
+- Persist saved jobs using a JSON file.
+- Handle invalid and unknown job IDs.
+
+## 🛠️ Technologies Used
+
+- Node.js
+- HTML5
+- CSS3
+- JavaScript
+- JSON
+- Node.js Built-in Test Runner
+
+## 📁 Project Structure
+
+```text
+job-board-starter/
+│
+├── lib/
+│   └── jobs.js
+│
+├── public/
+│   ├── app.js
+│   └── index.html
+│
+├── test/
+│   ├── jobs.test.js
+│   └── saved-jobs.test.js
+│
+├── jobs.json
+├── saved-jobs.json
+├── package.json
+├── README.md
+└── server.js
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/saxenishitaa/insiderone-saved-jobs.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd insiderone-saved-jobs
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the application
+
+```bash
 npm start
 ```
 
-Open <http://localhost:3000> in your browser. Run the automated tests in a second terminal:
+### 5. Open in browser
 
-```sh
+```text
+http://localhost:3000
+```
+
+## 🧪 Running Tests
+
+Run the automated test suite using:
+
+```bash
 npm test
 ```
 
-## What is included
+### Test Results
 
-- `server.js`: the HTTP server and JSON API.
-- `lib/jobs.js`: reading, searching and finding jobs.
-- `jobs.json`: the fictional job listings.
-- `public/`: the job board page and browser-side behaviour.
-- `test/`: automated tests using Node's built-in test runner.
-- `saved-jobs.json`: created automatically when the first job is saved; stores saved job IDs on the server.
+**All 9 automated tests passed successfully.**
 
-## Saved jobs feature
+The tests cover:
 
-Each available job has a **Save job** button. Saved jobs appear in a separate section on the same page and can be removed with **Remove**. The saved list is loaded from the server on page load, so it survives browser refreshes and server restarts.
+- Loading job data.
+- Searching jobs by title, company and location.
+- Handling unknown job IDs.
+- Retrieving saved jobs.
+- Saving valid jobs.
+- Preventing duplicate saved jobs.
+- Rejecting invalid job IDs.
+- Removing saved jobs.
+- Persisting saved jobs in the JSON file.
 
-### API
+## 💾 Data Persistence
 
-- `GET /api/saved` — returns the full job objects for saved job IDs.
-- `POST /api/saved` — accepts JSON `{ "jobId": "j1" }` and saves a known job. Repeated saves are idempotent: a job is stored once.
-- `DELETE /api/saved/:jobId` — removes that job ID. Removing an ID that is not currently saved is safe and leaves the list unchanged.
+Saved jobs are stored in `saved-jobs.json`, ensuring that saved-job information persists even after restarting the application.
 
-Invalid or missing IDs return a clear JSON error. Unknown jobs return HTTP 404; malformed JSON or a missing `jobId` returns HTTP 400. The saved list is stored as a JSON array of job IDs in `saved-jobs.json`, with no database or external dependencies.
+## 👩‍💻 Author
 
-## Implementation decisions
+**Ishitaa Saxena**
 
-I store job IDs rather than copying full job objects. The canonical job details remain in `jobs.json`, so saved entries cannot become stale copies if a listing changes. The GET endpoint joins those IDs back to the current job data. Writes are serialized to avoid overlapping save/remove requests losing updates, and the JSON file is replaced atomically after each update.
+GitHub: [@saxenishitaa](https://github.com/saxenishitaa)
 
-The browser uses the existing jobs endpoint and the new saved-jobs endpoints. DOM nodes and `textContent` are used for job data rather than inserting untrusted job text as HTML. The interface includes empty, loading and error messages and works on narrow screens.
+---
 
-## Tests
-
-The test suite covers the original job loading/search behaviour and the saved-jobs API: empty list, saving, listing, duplicate prevention, invalid and unknown IDs, removal, repeat removal and persistence across a server restart. Tests use temporary JSON files and do not modify the developer's saved-jobs data.
-
-## One decision and what I would do next
-
-I chose to persist job IDs in a JSON file instead of storing duplicated job objects. This keeps one source of truth for job details while meeting the requirement that saved jobs survive reloads without adding a database. With more time, I would add a small persistence layer abstraction, stronger handling for concurrent processes, and browser-level end-to-end tests.
+*Developed as part of the InsiderOne Saved Jobs Project.*
