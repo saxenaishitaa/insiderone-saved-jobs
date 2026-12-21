@@ -136,12 +136,5 @@ I used a JSON file (`saved-jobs.json`) to store saved jobs instead of introducin
 - Add more automated tests for edge cases.
 - Consider database storage if the application needs to support multiple users.
 
-## 👩‍💻 Author
-
-**Ishitaa Saxena**
-
-GitHub: [@saxenishitaa](https://github.com/saxenishitaa)
-
----
 
 *Developed as part of the InsiderOne Saved Jobs Project.*
