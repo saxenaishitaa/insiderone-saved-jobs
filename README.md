@@ -110,6 +110,16 @@ The tests cover:
 ## 💾 Data Persistence
 
 Saved jobs are stored in `saved-jobs.json`, ensuring that saved-job information persists even after restarting the application.
+## Design Decision
+
+I used a JSON file (`saved-jobs.json`) to store saved jobs instead of introducing a database. This keeps the implementation simple, avoids unnecessary dependencies and meets the project requirement for persistent storage.
+
+## What I Would Do Next
+
+- Add better error messages and loading states.
+- Improve the user interface for saved jobs.
+- Add more automated tests for edge cases.
+- Consider database storage if the application needs to support multiple users.
 
 ## 👩‍💻 Author
 
