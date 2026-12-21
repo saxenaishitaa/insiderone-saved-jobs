@@ -114,6 +114,21 @@ Saved jobs are stored in `saved-jobs.json`, ensuring that saved-job information 
 
 I used a JSON file (`saved-jobs.json`) to store saved jobs instead of introducing a database. This keeps the implementation simple, avoids unnecessary dependencies and meets the project requirement for persistent storage.
 
+## 📸 Screenshots
+
+### 1. Job Listings Page
+<img width="1366" height="768" alt="jobs-page(1)" src="https://github.com/user-attachments/assets/f6018d63-154e-4dc3-909e-129d9486379a" />
+<img width="1366" height="768" alt="jobs-page(2)" src="https://github.com/user-attachments/assets/6b272760-6c42-4b04-9a41-2fc3bdc0f1be" />
+
+### 2. Saved Jobs Page
+
+<img width="1366" height="768" alt="saved-jobs" src="https://github.com/user-attachments/assets/d9ba7d43-b0b6-49e8-83c6-d3a29aab93d7" />
+
+### 3. Job Removal Functionality
+
+<img width="1366" height="768" alt="remove-job" src="https://github.com/user-attachments/assets/6410e104-b0b5-45f3-afcd-39580d0bec6c" />
+
+
 ## What I Would Do Next
 
 - Add better error messages and loading states.
